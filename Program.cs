@@ -43,11 +43,6 @@ builder.Services.AddHttpClient("SucursalService", client =>
 
 var app = builder.Build();
 
-using (var scope = app.Services.CreateScope())
-{
-    var db = scope.ServiceProvider.GetRequiredService<ContabilidadDbContext>();
-    db.Database.Migrate();
-}
 
 app.UseSwagger();
 app.UseSwaggerUI();
@@ -57,5 +52,6 @@ app.UseCors("CorsLibre");
 app.UseAuthorization();
 
 app.MapControllers();
+
 
 app.Run();
